@@ -1,0 +1,918 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Special Invitation ✨</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Great+Vibes&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: "Poppins", sans-serif;
+        background: linear-gradient(135deg, #fff0f6, #fff8f0, #ffeef7);
+        overflow-x: hidden;
+        color: #333;
+      }
+
+      /* =========================
+         FLOATING ITEMS
+      ========================== */
+
+      .floating {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        overflow: hidden;
+        z-index: 1;
+      }
+
+      .float-item {
+        position: absolute;
+        bottom: -100px;
+        animation: floatUp linear infinite;
+      }
+
+      @keyframes floatUp {
+        0% {
+          transform: translateY(0) rotate(0deg);
+          opacity: 0;
+        }
+
+        10% {
+          opacity: 1;
+        }
+
+        100% {
+          transform: translateY(-120vh) rotate(360deg);
+          opacity: 0;
+        }
+      }
+
+      /* =========================
+         HERO
+      ========================== */
+
+      .hero {
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 25px;
+        position: relative;
+        z-index: 2;
+      }
+
+      .glass-card {
+        width: 100%;
+        max-width: 950px;
+        background: rgba(255, 255, 255, 0.4);
+        backdrop-filter: blur(14px);
+        border-radius: 35px;
+        padding: 50px 35px;
+        text-align: center;
+        border: 1px solid rgba(255, 255, 255, 0.5);
+        box-shadow: 0 15px 40px rgba(255, 105, 180, 0.12);
+        animation: fadeUp 1s ease;
+      }
+
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(40px);
+        }
+
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .subtitle {
+        color: #ff4f8b;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        font-size: 13px;
+        font-weight: 600;
+        margin-bottom: 12px;
+      }
+
+      h1 {
+        font-family: "Great Vibes", cursive;
+        font-size: 4.5rem;
+        color: #ff3f7f;
+      }
+
+      .typing {
+        max-width: 700px;
+        margin: 25px auto;
+        line-height: 1.9;
+        color: #555;
+        min-height: 100px;
+      }
+
+      .buttons {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+        flex-wrap: wrap;
+        margin-top: 30px;
+      }
+
+      button {
+        border: none;
+        cursor: pointer;
+        transition: 0.3s;
+        font-family: "Poppins", sans-serif;
+      }
+
+      .btn-primary,
+      .btn-secondary {
+        padding: 14px 28px;
+        border-radius: 999px;
+        font-weight: 600;
+        font-size: 1rem;
+      }
+
+      .btn-primary {
+        background: linear-gradient(135deg, #ff4f8b, #ff8fb6);
+        color: white;
+        box-shadow: 0 8px 20px rgba(255, 79, 139, 0.3);
+      }
+
+      .btn-primary:hover {
+        transform: translateY(-3px);
+      }
+
+      .btn-secondary {
+        background: white;
+        color: #ff4f8b;
+      }
+
+      /* =========================
+         CARDS
+      ========================== */
+
+      .message-section {
+        padding: 100px 20px;
+        position: relative;
+        z-index: 2;
+      }
+
+      .message-box {
+        max-width: 1100px;
+        margin: auto;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 25px;
+      }
+
+      .card {
+        background: rgba(255, 255, 255, 0.6);
+        backdrop-filter: blur(10px);
+        border-radius: 25px;
+        padding: 30px;
+        transition: 0.3s;
+      }
+
+      .card:hover {
+        transform: translateY(-8px);
+      }
+
+      .card h3 {
+        color: #ff4f8b;
+        margin-bottom: 10px;
+      }
+
+      .card p {
+        line-height: 1.8;
+        color: #555;
+      }
+
+      /* =========================
+         ENVELOPE
+      ========================== */
+
+      .letter-section {
+        padding: 60px 20px 100px;
+        text-align: center;
+        position: relative;
+        z-index: 2;
+      }
+
+      .letter-title {
+        font-size: 2.5rem;
+        color: #ff4f8b;
+        margin-bottom: 40px;
+        font-family: "Great Vibes", cursive;
+      }
+
+      .envelope {
+        width: 320px;
+        height: 220px;
+        margin: auto;
+        position: relative;
+        cursor: pointer;
+      }
+
+      .envelope-front {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(135deg, #ff80ad, #ffc2d8);
+        border-radius: 15px;
+        z-index: 3;
+      }
+
+      .letter {
+        position: absolute;
+        width: 90%;
+        height: 90%;
+        background: white;
+        left: 5%;
+        top: 5%;
+        border-radius: 20px;
+        padding: 15px;
+        transition: 0.7s;
+        z-index: 2;
+      }
+
+      .envelope.open .letter {
+        transform: translateY(-180px);
+      }
+
+      .letter img {
+        width: 100%;
+        height: 150px;
+        object-fit: cover;
+        border-radius: 15px;
+      }
+
+      .letter h2 {
+        color: #ff4f8b;
+        margin-top: 10px;
+        margin-bottom: 8px;
+      }
+
+      .letter p {
+        font-size: 0.9rem;
+      }
+
+      /* =========================
+         MUSIC
+      ========================== */
+
+      .music-player {
+        position: fixed;
+        right: 15px;
+        bottom: 15px;
+        background: rgba(255, 255, 255, 0.8);
+        backdrop-filter: blur(10px);
+        border-radius: 999px;
+        padding: 12px 18px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        z-index: 99;
+      }
+
+      .music-player button {
+        width: 45px;
+        height: 45px;
+        border-radius: 50%;
+        background: #ff4f8b;
+        color: white;
+      }
+
+      /* =========================
+         POPUP
+      ========================== */
+
+      .popup {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.5);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        opacity: 0;
+        pointer-events: none;
+        transition: 0.3s;
+        z-index: 999;
+        padding: 20px;
+      }
+
+      .popup.active {
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      .popup-content {
+        width: 100%;
+        max-width: 420px;
+        background: white;
+        border-radius: 25px;
+        padding: 35px 25px;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+        animation: popupShow 0.4s ease;
+      }
+
+      @keyframes popupShow {
+        from {
+          transform: scale(0.8);
+          opacity: 0;
+        }
+
+        to {
+          transform: scale(1);
+          opacity: 1;
+        }
+      }
+
+      .popup-face {
+        font-size: 4rem;
+        margin-bottom: 15px;
+        animation: shakeFace 1s infinite;
+      }
+
+      @keyframes shakeFace {
+        0% {
+          transform: rotate(0deg);
+        }
+
+        25% {
+          transform: rotate(-8deg);
+        }
+
+        50% {
+          transform: rotate(8deg);
+        }
+
+        75% {
+          transform: rotate(-5deg);
+        }
+
+        100% {
+          transform: rotate(0deg);
+        }
+      }
+
+      .popup-content h2 {
+        color: #ff4f8b;
+        margin-bottom: 15px;
+      }
+
+      .popup-content p {
+        line-height: 1.8;
+        color: #666;
+        margin-bottom: 20px;
+      }
+
+      .popup-buttons {
+        display: flex;
+        justify-content: center;
+        gap: 12px;
+        flex-wrap: wrap;
+        position: relative;
+      }
+
+      .kabur-btn {
+        position: relative;
+      }
+
+      /* =========================
+         MARAH MODE
+      ========================== */
+
+      .marah-overlay {
+        position: fixed;
+        inset: 0;
+        background: radial-gradient(circle, #ff3131, #4b0000);
+        display: none;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        z-index: 99999;
+        overflow: hidden;
+      }
+
+      .marah-overlay.active {
+        display: flex;
+      }
+
+      .marah-text {
+        color: white;
+        font-size: 3rem;
+        font-weight: 700;
+        animation: shakeText 0.1s infinite;
+        text-align: center;
+        padding: 20px;
+      }
+
+      @keyframes shakeText {
+        0% {
+          transform: translateX(-5px);
+        }
+
+        50% {
+          transform: translateX(5px);
+        }
+
+        100% {
+          transform: translateX(-5px);
+        }
+      }
+
+      .emoji-marrah {
+        position: absolute;
+        font-size: 80px;
+        animation: explode 1s ease forwards;
+      }
+
+      @keyframes explode {
+        0% {
+          transform: scale(0);
+          opacity: 0;
+        }
+
+        40% {
+          transform: scale(1.5);
+          opacity: 1;
+        }
+
+        100% {
+          transform: scale(3);
+          opacity: 0;
+        }
+      }
+
+      footer {
+        text-align: center;
+        padding: 30px;
+        color: #777;
+        position: relative;
+        z-index: 2;
+      }
+
+      /* =========================
+         MOBILE
+      ========================== */
+
+      @media (max-width: 768px) {
+        h1 {
+          font-size: 3rem;
+        }
+
+        .glass-card {
+          padding: 40px 25px;
+        }
+
+        .typing {
+          font-size: 0.95rem;
+          min-height: 120px;
+        }
+
+        .buttons {
+          flex-direction: column;
+        }
+
+        .buttons button {
+          width: 100%;
+        }
+
+        .popup-buttons {
+          flex-direction: column;
+          align-items: center;
+        }
+
+        .popup-buttons button {
+          width: 100%;
+        }
+
+        .kabur-btn {
+          max-width: 220px;
+        }
+
+        .envelope {
+          width: 260px;
+          height: 190px;
+        }
+
+        .letter-title {
+          font-size: 2rem;
+        }
+
+        .marah-text {
+          font-size: 2rem;
+        }
+
+        .music-player span {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- FLOATING -->
+    <div class="floating" id="floating"></div>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="glass-card">
+        <div class="subtitle">aku buatin, ngga iseng inii!! 💖</div>
+
+        <h1>Buat ginaa kecil karena gamau dipanggil mini ✨</h1>
+
+        <div class="typing" id="typing"></div>
+
+        <div class="buttons">
+          <button class="btn-primary" onclick="showPopup()">
+            Buka Pesan Rahasia 😳
+          </button>
+
+          <button class="btn-secondary" onclick="scrollToSection()">
+            Lihat Surprise ✨
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- MESSAGE -->
+    <section class="message-section" id="messageSection">
+      <div class="message-box">
+        <div class="card">
+          <h3>💖 Tentang Kamu</h3>
+
+          <p>
+            Kamu itu lucu, ngeselin, tapi cuek banget kalo lagi gamood, pokonya
+            nyebelin deh
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>🌷 Hal Yang Bikin Tertarik</h3>
+
+          <p>jujur kamu cakep, manis juga✨</p>
+        </div>
+
+        <div class="card">
+          <h3>💌 Pesan Rahasia</h3>
+
+          <p>Kalau kamu lagi bad mood, buka halaman ini lagi yaa 💕</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- LETTER -->
+    <section class="letter-section">
+      <h2 class="letter-title">Coba Buka Ini 💌</h2>
+
+      <div class="envelope" id="envelope" onclick="openLetter()">
+        <div class="letter">
+          <img src="gina.jpeg" alt="" />
+
+          <h2>Untuk Kamu ✨</h2>
+
+          <p>Jangan sering ngambek yaa 😭💖</p>
+        </div>
+
+        <div class="envelope-front"></div>
+      </div>
+    </section>
+
+    <!-- MUSIC -->
+    <div class="music-player">
+      <button id="musicBtn">▶</button>
+      <span>Play Music 🎵</span>
+    </div>
+
+    <audio id="bgMusic" loop>
+      <source src="song.mp3" type="audio/mpeg" />
+    </audio>
+
+    <!-- POPUP -->
+    <div class="popup" id="popup">
+      <div class="popup-content">
+        <div class="popup-face">😤💢</div>
+
+        <h2 id="popupTitle">CEWE NGAMBEK MODE 😤</h2>
+
+        <p id="popupText">Oh jadi baru sekarang pencet tombolnya?</p>
+
+        <div class="popup-buttons">
+          <button class="btn-primary" id="maafBtn">Rifa Baik 🥺</button>
+
+          <button class="btn-secondary kabur-btn" id="kaburBtn">
+            Engga Ah 😝
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MARAH OVERLAY -->
+    <div class="marah-overlay" id="marahOverlay">
+      <div class="marah-text">KAMUU KECILLL HAHAHA, WLEEE🫵😝</div>
+    </div>
+
+    <footer>Dibuat dengan effort + cinta 💖</footer>
+
+    <script>
+      /* =========================
+         TYPING EFFECT
+      ========================== */
+
+      const text =
+        "Aku bikin halaman ini buat kamu kalo lagi gamood, siapa tau bisa bikin mood kamu balik, sederhana sih ✨";
+
+      const typing = document.getElementById("typing");
+
+      let index = 0;
+
+      function typeText() {
+        if (index < text.length) {
+          typing.innerHTML += text.charAt(index);
+
+          index++;
+
+          setTimeout(typeText, 40);
+        }
+      }
+
+      typeText();
+
+      /* =========================
+         SCROLL
+      ========================== */
+
+      function scrollToSection() {
+        document.getElementById("messageSection").scrollIntoView({
+          behavior: "smooth",
+        });
+      }
+
+      /* =========================
+         FLOATING ITEMS
+      ========================== */
+
+      const floating = document.getElementById("floating");
+
+      const items = ["💖", "✨", "🌷", "🦋", "☁️", "🧸"];
+
+      function createFloating() {
+        const item = document.createElement("div");
+
+        item.classList.add("float-item");
+
+        item.innerHTML = items[Math.floor(Math.random() * items.length)];
+
+        item.style.left = Math.random() * 100 + "vw";
+
+        item.style.fontSize = Math.random() * 20 + 20 + "px";
+
+        item.style.animationDuration = Math.random() * 5 + 5 + "s";
+
+        floating.appendChild(item);
+
+        setTimeout(() => {
+          item.remove();
+        }, 10000);
+      }
+
+      setInterval(createFloating, 500);
+
+      /* =========================
+         ENVELOPE
+      ========================== */
+
+      function openLetter() {
+        document.getElementById("envelope").classList.toggle("open");
+
+        createSparkles();
+      }
+
+      /* =========================
+         SPARKLES
+      ========================== */
+
+      function createSparkles() {
+        for (let i = 0; i < 25; i++) {
+          const sparkle = document.createElement("div");
+
+          sparkle.innerHTML = "✨";
+
+          sparkle.style.position = "fixed";
+
+          sparkle.style.left = Math.random() * window.innerWidth + "px";
+
+          sparkle.style.top = Math.random() * window.innerHeight + "px";
+
+          sparkle.style.fontSize = Math.random() * 20 + 15 + "px";
+
+          sparkle.style.zIndex = "99999";
+
+          sparkle.style.animation = "fadeUp 1s ease forwards";
+
+          document.body.appendChild(sparkle);
+
+          setTimeout(() => {
+            sparkle.remove();
+          }, 1000);
+        }
+      }
+
+      /* =========================
+         MUSIC
+      ========================== */
+
+      const music = document.getElementById("bgMusic");
+
+      const musicBtn = document.getElementById("musicBtn");
+
+      let isPlaying = false;
+
+      musicBtn.addEventListener("click", () => {
+        if (isPlaying) {
+          music.pause();
+
+          musicBtn.innerHTML = "▶";
+        } else {
+          music.play();
+
+          musicBtn.innerHTML = "❚❚";
+        }
+
+        isPlaying = !isPlaying;
+      });
+
+      /* =========================
+         POPUP NGAMBEK
+      ========================== */
+
+      const popup = document.getElementById("popup");
+
+      const popupText = document.getElementById("popupText");
+
+      const popupTitle = document.getElementById("popupTitle");
+
+      const maafBtn = document.getElementById("maafBtn");
+
+      const kaburBtn = document.getElementById("kaburBtn");
+
+      const marahOverlay = document.getElementById("marahOverlay");
+
+      const ngamukTexts = [
+        "Oh jadi baru sekarang pencet tombolnya? 😒",
+        "BALESS WA AKUUUU!!",
+        "SIBUK JUGA KABARIN DIKIT KEK!! 😑",
+        "TAPI SEMANGAT YAA KULIAHNYA 😝",
+        "JANGAN MARAH-MARAH MULU SAMA AKUUU!! 💕",
+      ];
+
+      let currentIndex = 0;
+
+      function showPopup() {
+        popup.classList.add("active");
+
+        currentIndex = 0;
+
+        popupText.innerHTML = ngamukTexts[0];
+
+        popupTitle.innerHTML = "JANGAN CUEK-CUEKLAA!!!😤";
+
+        maafBtn.innerHTML = "Rifa Baik 🥺";
+
+        kaburBtn.style.display = "inline-block";
+
+        createSparkles();
+      }
+
+      function closePopup() {
+        popup.classList.remove("active");
+      }
+
+      /* Tombol Maaf */
+
+      maafBtn.addEventListener("click", () => {
+        currentIndex++;
+
+        if (currentIndex < ngamukTexts.length) {
+          popupText.innerHTML = ngamukTexts[currentIndex];
+
+          createSparkles();
+        } else {
+          popupTitle.innerHTML = "HAVE A NICE DAYY😳💕";
+
+          popupText.innerHTML = "JANGAN DIBIASIN MALESS YAA!! 😤💖";
+
+          maafBtn.innerHTML = "KECILLL💕";
+
+          kaburBtn.style.display = "none";
+
+          createSparkles();
+
+          /* Animasi marah akhir */
+
+          setTimeout(() => {
+            marahOverlay.classList.add("active");
+
+            for (let i = 0; i < 20; i++) {
+              const emoji = document.createElement("div");
+
+              emoji.classList.add("emoji-marrah");
+
+              emoji.innerHTML = [
+                "😒",
+                "😤",
+                "🙄",
+                "🫵",
+                "🤨",
+                "💅",
+                "😑",
+                "👁️👄👁️",
+                "🤡",
+                "🗿",
+                "😜",
+                "😏",
+                "💢",
+                "🐊",
+                "☠️",
+              ][Math.floor(Math.random() * 15)];
+              [Math.floor(Math.random() * 4)];
+
+              emoji.style.left = Math.random() * 100 + "vw";
+
+              emoji.style.top = Math.random() * 100 + "vh";
+
+              marahOverlay.appendChild(emoji);
+
+              setTimeout(() => {
+                emoji.remove();
+              }, 1000);
+            }
+
+            navigator.vibrate?.(300);
+
+            setTimeout(() => {
+              marahOverlay.classList.remove("active");
+
+              closePopup();
+
+              window.scrollTo({
+                top: 0,
+                behavior: "smooth",
+              });
+            }, 1800);
+          }, 1200);
+        }
+      });
+
+      /* Tombol Engga Ah */
+
+      function moveButton() {
+        const isMobile = window.innerWidth <= 768;
+
+        const x = isMobile
+          ? Math.random() * 120 - 60
+          : Math.random() * 250 - 125;
+
+        const y = isMobile ? Math.random() * 80 - 40 : Math.random() * 120 - 60;
+
+        kaburBtn.style.transform = `translate(${x}px, ${y}px) rotate(${
+          Math.random() * 20
+        }deg)`;
+      }
+
+      kaburBtn.addEventListener("mouseover", moveButton);
+
+      kaburBtn.addEventListener("touchstart", moveButton);
+
+      /* Close ketika klik luar */
+
+      popup.addEventListener("click", (e) => {
+        if (e.target === popup) {
+          closePopup();
+        }
+      });
+    </script>
+  </body>
+</html>
